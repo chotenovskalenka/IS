@@ -105,7 +105,18 @@
   .dpcell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12.5px;border-radius:8px;cursor:pointer;color:var(--ink);background:var(--card2)}
   .dpcell.we{background:transparent;color:var(--hint);cursor:default}
   .dpcell.today{outline:2px solid var(--forest);outline-offset:-2px}
-  .dpcell.sel{background:var(--forest);color:#F4EEDF}
+    .dpcell.sel{background:var(--forest);color:#F4EEDF}
+  .qrtile{text-align:center}
+  .qramt{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--forest-dk)}
+  .qrsub{font-size:12px;color:var(--muted);margin:2px 0 12px}
+  .qrbox{display:flex;justify-content:center}
+  .qrbox svg{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+  .qrhint{font-size:12px;color:var(--muted);margin-top:11px;line-height:1.45}
+  .fondbtn,.neuhr{display:block;width:100%;text-align:left;cursor:pointer;font-family:var(--sans)}
+  .ftop{display:flex;justify-content:space-between;align-items:center}
+  .more{font-size:12.5px;color:var(--forest);font-weight:600}
+  .neuhr{border-color:var(--ochre);background:rgba(176,125,58,.07)}
+  .neuhr .np,.neuhr .tlab,.neuhr b{color:var(--ochre)}
   .wkrow.today .wkmain{background:rgba(46,94,67,.06)}.wkrow.bsel{border-color:var(--ochre);box-shadow:0 0 0 1px var(--ochre)}
   .bchk{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex-shrink:0;background:var(--card2)}.bchk.on{background:var(--ochre);border-color:var(--ochre)}
   .editbox{border-top:1px solid var(--line);padding:12px 13px;background:var(--card2);display:none}.wkrow.open .editbox,.daycard .editbox{display:block;border:none;background:transparent;padding:11px 0 0}
@@ -242,6 +253,7 @@ const EVMAP={
   30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
 };
 const TYPELAB={akce:'akce',naro:'narozeniny',rozvrh:'rozvrh',org:'organizace'};
+const FONDLOG=[['Divadelní představení','říjen 2025',250],['Výlet do ZOO','listopad 2025',350],['Výtvarný materiál','leden 2026',200]];
 const SECTIONS=[['prehled','Přehled','◆'],['dochazka','Docházka','✓'],['profil','Profil dítěte','☺'],['platby','Platby','₵'],
   ['kalendar','Kalendář','▦'],['plan','Tématický plán','✎'],['fotky','Fotky','▢'],['kontakty','Kontakty','✆']];
 const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
@@ -274,6 +286,15 @@ function avatar(c,size){
   var svg='<svg viewBox="0 0 100 100" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="'+bg+'"/>'+bun+'<circle cx="50" cy="'+hcy+'" r="'+hr+'" fill="'+hair+'"/><circle cx="50" cy="62" r="24" fill="'+skin+'"/><circle cx="42" cy="60" r="2.6" fill="#3a2f28"/><circle cx="58" cy="60" r="2.6" fill="#3a2f28"/><path d="M43 69 Q50 75 57 69" stroke="#3a2f28" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
   return '<span class="av" style="width:'+size+'px;height:'+size+'px">'+svg+'</span>';
 }
+function fakeQR(seed,px){
+  const n=25,m=px/n,f=[[0,0],[0,18],[18,0]];
+  const inF=(r,c)=>f.some(p=>r>=p[0]&&r<p[0]+7&&c>=p[1]&&c<p[1]+7);
+  let s=`<rect width="${px}" height="${px}" fill="#fff"/>`;
+  f.forEach(p=>{const x=p[1]*m,y=p[0]*m;s+=`<rect x="${x}" y="${y}" width="${7*m}" height="${7*m}" fill="#111"/><rect x="${x+m}" y="${y+m}" width="${5*m}" height="${5*m}" fill="#fff"/><rect x="${x+2*m}" y="${y+2*m}" width="${3*m}" height="${3*m}" fill="#111"/>`;});
+  let h=seed||1;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(inF(r,c))continue;h=(h*1103515245+12345)&0x7fffffff;if((h>>9)&1)s+=`<rect x="${c*m}" y="${r*m}" width="${m}" height="${m}" fill="#111"/>`;}
+  return `<svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}">${s}</svg>`;
+}
 
 function renderDashboard(){
   const c=cur(), td=code(c,dashDay), due=c.faktury.find(f=>!f.paid), ev=EVENTS[dashDay], menu=MENUS[wd(dashDay)];
@@ -283,7 +304,7 @@ function renderDashboard(){
   h+= editable(dashDay)?`<button class="ed" onclick="goEditDay(${dashDay})">Upravit</button>`:`<span class="edlock">nelze měnit</span>`;
   h+=`</div></div>`;
   h+=`<button class="profillink" onclick="go('profil')">Profil dítěte →</button>`;
-  if(due)h+=`<div class="tile pay2"><div class="tlab">K úhradě</div><div class="np" style="color:var(--ochre)"><span>${due.obdobi}</span><b>${kc(due.cena-due.sleva)} Kč</b></div></div>`;
+  // K úhradě přesunuto úplně dolů
   h+=`<div class="tile"><div class="tlab">Kde se sejít</div>`;
   if(ev){h+=`<div class="ev"><div class="evt">${ev.title}</div><div class="evd">Sraz: <b>${ev.place}</b> · ${ev.time}</div><div class="evd">${ev.note}</div>`;
     if(ev.map)h+=`<a class="maplink" href="${ev.map}" target="_blank" rel="noopener">Otevřít mapu</a>`;
@@ -295,6 +316,7 @@ function renderDashboard(){
   h+=`</div>`;
   h+=`<div class="tile"><div class="tlab">Jídelníček · ${DOW[wd(dashDay)]} ${dashDay}. 6.</div>`+menu.map(it=>`<div class="mrow"><span class="mk2">${it[0]}</span><span class="mv">${it[1]}</span>${it[2]?`<span class="alerg">${it[2]}</span>`:''}</div>`).join('')+`</div>`;
   h+=`<div class="tile"><div class="tlab">Nadcházející akce</div>`+akce.map((a,i)=>`<button class="akce" onclick="openAkce(${i})"><span>${a.title}</span><span class="when">${a.date} ›</span></button>`).join('')+`</div>`;
+  if(due)h+=`<button class="tile neuhr" onclick="go('platby')"><div class="np"><span class="tlab" style="margin:0">Neuhrazeno · ${due.obdobi}</span><b>${kc(due.cena-due.sleva)} Kč ›</b></div></button>`;
   return h;
 }
 function renderProfil(){
@@ -315,9 +337,23 @@ function renderProfil(){
   return h;
 }
 function renderPlatby(){
-  const c=cur(), f=c.fond, zb=f.rocni-f.cerpano;
-  let h=`<div class="tile"><div class="tlab">Kulturní fond</div><div class="np"><span>Roční příspěvek</span><b>${kc(f.rocni)} Kč</b></div><div class="np"><span>Vyčerpáno</span><b>${kc(f.cerpano)} Kč</b></div><div class="np pay" style="color:var(--forest);border-color:var(--line)"><span>Zbývá</span><b style="color:var(--forest)">${kc(zb)} Kč</b></div></div>`;
+  const c=cur(), f=c.fond, zb=f.rocni-f.cerpano, due=c.faktury.find(x=>!x.paid);
+  let h='';
+  if(due){
+    h+=`<div class="tile qrtile"><div class="tlab">K úhradě</div><div class="qramt">${kc(due.cena-due.sleva)} Kč</div><div class="qrsub">Školné · ${due.obdobi} · splatnost ${due.due}</div><div class="qrbox">${fakeQR(due.cena,184)}</div><div class="qrhint">Naskenujte QR ve své bankovní aplikaci.<br>Variabilní symbol 49 20 0${ci+1}</div></div>`;
+  }else{
+    h+=`<div class="tile"><div class="tlab">Platby</div><div class="tval">Vše uhrazeno. Děkujeme 🌿</div></div>`;
+  }
+  h+=`<button class="tile fondbtn" onclick="openFond()"><div class="ftop"><span class="tlab" style="margin:0">Kulturní fond</span><span class="more">Detail ›</span></div><div class="np" style="margin-top:6px"><span>Zbývá</span><b style="color:var(--forest)">${kc(zb)} Kč</b></div></button>`;
   h+=`<div class="tile"><div class="tlab">Faktury</div>`+c.faktury.map(x=>`<div class="frow"><div class="fL"><div class="fo">Školné · ${x.obdobi}</div><div class="fv">Vystaveno ${x.vystaveno}</div></div><div class="fa">${kc(x.cena-x.sleva)} Kč</div><span class="ubadge ${x.paid?'ano':'ne'}">${x.paid?'Uhrazeno':'Neuhrazeno'}</span><span class="pdf">PDF</span></div>`).join('')+`</div>`;
+  return h;
+}
+function renderFond(){
+  const c=cur(), f=c.fond, zb=f.rocni-f.cerpano;
+  let h=`<button class="back" onclick="closeOverlay()">← Zpět</button><div class="pname">Kulturní fond</div><div class="pfull">${c.n}</div>`;
+  h+=`<div class="tile"><div class="np"><span>Roční příspěvek</span><b>${kc(f.rocni)} Kč</b></div><div class="np"><span>Vyčerpáno</span><b>${kc(f.cerpano)} Kč</b></div><div class="np" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span>Zbývá</span><b style="color:var(--forest)">${kc(zb)} Kč</b></div></div>`;
+  h+=`<div class="tile"><div class="tlab">Z čeho se čerpalo</div>`+FONDLOG.map(x=>`<div class="frow"><div class="fL"><div class="fo">${x[0]}</div><div class="fv">${x[1]}</div></div><div class="fa">${kc(x[2])} Kč</div></div>`).join('')+`</div>`;
+  h+=`<div class="note2">Kulturní fond pokrývá divadla, výlety, výtvarný materiál apod. Položky jsou demo.</div>`;
   return h;
 }
 function renderKalendar(){
@@ -415,9 +451,9 @@ function renderHead(){
   }else{k.style.display='none';}
 }
 function render(){
-  document.getElementById('ttl').textContent=overlay?(overlay.type==='guide'?'Průvodce':'Akce'):TITLES[section];
+  document.getElementById('ttl').textContent=overlay?(overlay.type==='guide'?'Průvodce':overlay.type==='fond'?'Kulturní fond':'Akce'):TITLES[section];
   renderHead();renderDrawer();
-  document.getElementById('content').innerHTML = overlay?(overlay.type==='guide'?renderGuide(overlay.idx):renderAkceDetail(overlay.idx)):RENDER[section]();
+  document.getElementById('content').innerHTML = overlay?(overlay.type==='guide'?renderGuide(overlay.idx):overlay.type==='fond'?renderFond():renderAkceDetail(overlay.idx)):RENDER[section]();
 }
 window.go=s=>{section=s;overlay=null;drawerOpen=false;if(!PERCHILD.includes(s)){} render();};
 window.openDrawer=()=>{drawerOpen=true;render();};
@@ -430,6 +466,7 @@ window.toggleDashPicker=()=>{dashPickerOpen=!dashPickerOpen;render();};
 window.pickDashDay=d=>{dashDay=d;dashPickerOpen=false;render();};
 window.openGuide=i=>{overlay={type:'guide',idx:i};render();};
 window.openAkce=i=>{overlay={type:'akce',idx:i};render();};
+window.openFond=()=>{overlay={type:'fond'};render();};
 window.closeOverlay=()=>{overlay=null;render();};
 window.setView=v=>{view=v;sel=(v==='den')?TODAY:sel;bulk=false;selSet.clear();render();};
 window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}sel=(sel===d)?-1:d;render();};
