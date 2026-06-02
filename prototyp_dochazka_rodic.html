@@ -97,7 +97,15 @@
   .daycard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;margin-bottom:7px}
   .daycard .dt{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}.daycard .wd{font-family:var(--serif);font-size:16px;color:var(--forest-dk)}.daycard .small{font-size:12px;color:var(--muted)}
   .wkrow{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
-  .wkmain{display:flex;align-items:center;gap:11px;padding:11px 13px;cursor:pointer}.wkmain .d{font-weight:500;font-size:14px}.wkmain .d span{color:var(--muted);font-weight:400}.wkmain .cur{margin-left:auto}
+  .wkmain{display:flex;align-items:center;gap:11px;padding:11px 13px;cursor:pointer}.wkmain .d{font-weight:500;font-size:14px}.wkmain .d span{color:var(--muted);font-weight:400}.wkmain .cur{margin-left:auto;display:flex;align-items:center;gap:7px}
+    .lockflag{font-size:10px;color:var(--muted);white-space:nowrap}
+  .daypicker{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px;margin-bottom:11px}
+  .dpcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dph{font-size:10px;color:var(--muted);text-align:center;font-weight:600;padding-bottom:2px}
+  .dpcell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12.5px;border-radius:8px;cursor:pointer;color:var(--ink);background:var(--card2)}
+  .dpcell.we{background:transparent;color:var(--hint);cursor:default}
+  .dpcell.today{outline:2px solid var(--forest);outline-offset:-2px}
+  .dpcell.sel{background:var(--forest);color:#F4EEDF}
   .wkrow.today .wkmain{background:rgba(46,94,67,.06)}.wkrow.bsel{border-color:var(--ochre);box-shadow:0 0 0 1px var(--ochre)}
   .bchk{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex-shrink:0;background:var(--card2)}.bchk.on{background:var(--ochre);border-color:var(--ochre)}
   .editbox{border-top:1px solid var(--line);padding:12px 13px;background:var(--card2);display:none}.wkrow.open .editbox,.daycard .editbox{display:block;border:none;background:transparent;padding:11px 0 0}
@@ -112,6 +120,59 @@
   .cal .cell.we{background:transparent;border-color:transparent;cursor:default}.cal .cell.today{outline:2px solid var(--forest);outline-offset:-2px}.cal .cell.sel{box-shadow:0 0 0 2px var(--ochre) inset}
   .cal .dnum{font-size:11px;color:var(--muted)}.cal .mk{font-size:10px;font-weight:700}
   .av{display:inline-flex;border-radius:50%;overflow:hidden;flex-shrink:0;line-height:0}.av svg{display:block}
+    .daybar{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:999px;padding:4px 6px;margin-bottom:11px}
+  .daybar span{font-family:var(--serif);font-size:14px;color:var(--forest-dk)}
+  .daybar button{border:none;background:none;font-size:20px;color:var(--forest);cursor:pointer;padding:2px 12px;line-height:1}
+  .edlock{font-size:12px;color:rgba(248,244,232,.75);font-style:italic}
+  .pay2{border-color:var(--ochre);background:rgba(176,125,58,.07)}
+  .wkrow.locked .wkmain .d{color:var(--hint)}
+  .cal .cell.lock{opacity:.5}
+  .lockwrap{display:flex;flex-direction:column;gap:8px}
+  .lockmsg{font-size:12px;color:var(--muted);font-style:italic}
+  .kcalhead{font-family:var(--serif);font-size:17px;color:var(--forest-dk);margin:2px 0 11px;text-align:center;text-transform:capitalize}
+  .kcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:15px}
+  .kh{font-size:10.5px;color:var(--muted);text-align:center;font-weight:600;padding:2px 0}
+  .kcell{aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;padding:5px 0 0;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+  .kcell.kwe{background:transparent;border-color:transparent}
+  .kn{font-size:12px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .kcell.kwe .kn{color:var(--hint)}
+  .kcell.ktoday .kn{background:var(--forest);color:#F4EEDF;border-radius:50%;font-weight:600}
+  .kcell.ksel{box-shadow:0 0 0 2px var(--ochre) inset}
+  .kdots{display:flex;gap:2px;margin-top:3px;min-height:6px}
+  .kdot{width:5px;height:5px;border-radius:50%}
+  .kdot.akce,.kevdot.akce{background:var(--forest)}.kdot.naro,.kevdot.naro{background:var(--ochre)}
+  .kdot.rozvrh,.kevdot.rozvrh{background:var(--sleep)}.kdot.org,.kevdot.org{background:var(--muted)}
+  .kday{font-family:var(--serif);font-size:15px;color:var(--forest-dk);margin:4px 2px 9px;text-transform:capitalize}
+  .kev{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:13.5px}
+  .kevdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .kev .kevt{margin-left:auto;font-size:11px;color:var(--muted)}
+  .knone{font-size:12.5px;color:var(--hint);font-style:italic;padding:8px 2px}
+  .gcalwrap{background:#fff;border:1px solid rgba(60,64,67,.12);border-radius:12px;padding:14px 10px}
+  .gcalhd{font-size:18px;font-weight:600;color:#3c4043;margin:0 4px 12px}
+  .gcal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+  .gh{font-size:10px;color:#70757a;text-align:center;font-weight:500;padding:2px 0;letter-spacing:.03em}
+  .gcell{min-height:42px;display:flex;flex-direction:column;align-items:center;padding-top:3px;cursor:pointer;border-radius:8px}
+  .gcell.gsel{background:#e8f0fe}
+  .gn{font-size:12px;color:#3c4043;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .gcell.gwe .gn{color:#9aa0a6}
+  .gcell.gtoday .gn{background:#1a73e8;color:#fff;font-weight:500}
+  .gbars{display:flex;flex-direction:column;gap:2px;width:100%;padding:2px 4px 0;align-items:stretch}
+  .gbar{height:3px;border-radius:2px}
+  .gbar.akce,.gvbar.akce{background:#33b679}.gbar.naro,.gvbar.naro{background:#e67c73}
+  .gbar.rozvrh,.gvbar.rozvrh{background:#039be5}.gbar.org,.gvbar.org{background:#8e24aa}
+  .gday{font-size:14px;font-weight:600;color:#3c4043;margin:14px 4px 8px}
+  .gev{display:flex;align-items:center;gap:11px;padding:9px 4px;font-size:13.5px;color:#3c4043;border-top:1px solid #f1f3f4}
+  .gev:first-of-type{border-top:none}
+  .gvbar{width:4px;height:18px;border-radius:2px;flex-shrink:0}
+  .gevt{margin-left:auto;color:#70757a;font-size:11px}
+  .gnone{font-size:12.5px;color:#9aa0a6;font-style:italic;padding:8px 4px}
+  .daypick{cursor:pointer}
+  .gcalnav{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}
+  .gstep{display:flex;align-items:center;gap:2px}
+  .gstep button{border:none;background:none;color:#5f6368;font-size:18px;cursor:pointer;padding:2px 8px;line-height:1}
+  .gstep .gmo{font-size:16px;font-weight:600;color:#3c4043;min-width:64px;text-align:center;text-transform:capitalize}
+  .gstep .gyr{font-size:16px;font-weight:600;color:#3c4043;min-width:42px;text-align:center}
+  .gcell.gempty{cursor:default;background:transparent}
   .hint{font-size:11.5px;color:var(--hint);text-align:center;margin-top:14px;line-height:1.45}
   .note2{font-size:11.5px;color:var(--hint);margin-top:10px;line-height:1.45}
 </style>
@@ -141,7 +202,10 @@ const children=[
              {obdobi:'Únor 2026',cena:9100,sleva:0,vystaveno:'1. 2. 2026',paid:true},
              {obdobi:'Leden 2026',cena:9100,sleva:0,vystaveno:'7. 1. 2026',paid:true}]},
 ];
-const EVENT={title:'Společné putování Ďábličákem',place:'Vozovna Kobylisy',time:'8:00–8:30',note:'Na oběd jsme zpět ve školce.',map:'https://mapy.com/s/papobonuzu',gps:'50.1339225N, 14.4545787E'};
+const EVENTS={
+  3:{title:'Společné putování Ďábličákem',place:'Vozovna Kobylisy',time:'8:00–8:30',note:'Na oběd jsme zpět ve školce.',map:'https://mapy.com/s/papobonuzu',gps:'50.1339225N, 14.4545787E'},
+  4:{title:'Horolezení',place:'Lezecká stěna Smíchov',time:'8:00–8:30',note:'Na oběd zpět do školky. Děti odpoledne nespí.',map:'',gps:''},
+};
 const guides=[
   {n:'Helča',sur:'K',abbr:'He',schedule:'Po, St, Pá · 7:30–16:00',phone:'+420 720 111 222',email:'helca@haj.cz',uspava:true},
   {n:'Gabča',sur:'N',abbr:'G',schedule:'Út, Čt · 7:30–16:00',phone:'+420 720 333 444',email:'gabca@haj.cz'},
@@ -150,28 +214,49 @@ const guides=[
 ];
 const GUIDES_TODAY=[0,1,2,3];
 const SCHOOL={name:'Lesní školka Vhaaji',email:'vhaaji@haj.cz',phone:'+420 720 000 111',adresa:'Ďáblický háj, Praha 8'};
-const MENU={date:'středa 3. 6.',items:[
-  ['Svačinka 1','Chléb, Lučina, zelenina',''],
-  ['Polévka','Žampiónový krém se sušenými švestkami',''],
-  ['Hlavní jídlo','Špagety s omáčkou z pečené zeleniny a fazolí, salátek, oříšková posypka','1, 8'],
-  ['Svačinka 2','Pečivo (1× bez sóji), pomazánkové máslo, šunka, zelenina',''],
-]};
+const MENUS=[
+  [['Svačinka 1','Jogurt s ovesnými vločkami a ovocem',''],['Polévka','Bramboračka',''],['Hlavní jídlo','Rýže s dušenou zeleninou a tofu','6'],['Svačinka 2','Chléb, pomazánkové máslo, ředkvičky','']],
+  [['Svačinka 1','Pečivo, žervé, paprika',''],['Polévka','Mrkvový krém se zázvorem',''],['Hlavní jídlo','Těstoviny s rajčatovou omáčkou a sýrem','1, 7'],['Svačinka 2','Ovoce a oříšky','8']],
+  [['Svačinka 1','Chléb, Lučina, zelenina',''],['Polévka','Žampiónový krém se sušenými švestkami',''],['Hlavní jídlo','Špagety s omáčkou z pečené zeleniny a fazolí, salátek, oříšková posypka','1, 8'],['Svačinka 2','Pečivo (1× bez sóji), pomazánkové máslo, šunka, zelenina','']],
+  [['Svačinka 1','Ovesná kaše s ovocem',''],['Polévka','Čočková',''],['Hlavní jídlo','Bramborové placky se zelím','1'],['Svačinka 2','Chléb, tvarohová pomazánka, okurka','7']],
+  [['Svačinka 1','Pečivo, máslo, med',''],['Polévka','Zeleninový vývar s nudlemi','1'],['Hlavní jídlo','Rybí filé, brambor, salát','4'],['Svačinka 2','Jablko, rýžové chlebíčky','']],
+];
 const akce=[
   {title:'Horolezení',date:'čt 4. 6.',time:'8:00–8:30',place:'Lezecká stěna Smíchov',note:'Sraz na místě, na oběd zpět do školky. Děti odpoledne nespí.'},
   {title:'Výlet předškoláků',date:'po 8. 6.',time:'8:00',place:'Sraz u školky',note:'Celodenní výlet, návrat kolem 15:00. S sebou batůžek a pláštěnku.'},
   {title:'Brigáda na zahradě',date:'so 13. 6.',time:'9:00–12:00',place:'Zahrada školky',note:'Společné hrabání a sázení pro rodiče i děti. Občerstvení zajištěno.'},
 ];
-const KAL=[
-  ['čt 4. 6.','Horolezení','akce'],['po 8. 6.','Výlet předškoláků','akce'],['st 10. 6.','Narozeniny – Eliška','naro'],
-  ['so 13. 6.','Brigáda na zahradě','akce'],['pá 20. 6.','Tatínkovský den','akce'],['po 30. 6.','Konec školního roku','org'],
-];
+const EVMAP={
+  2:[{t:'Kroužek keramiky · 15:00',type:'rozvrh'}],
+  4:[{t:'Horolezení (předškoláci)',type:'akce'}],
+  5:[{t:'Pedagogická porada — školka zavřená',type:'org'}],
+  8:[{t:'Výlet předškoláků',type:'akce'}],
+  10:[{t:'Narozeniny — Eliška',type:'naro'}],
+  11:[{t:'Předškolácký den',type:'rozvrh'}],
+  13:[{t:'Brigáda na zahradě',type:'akce'}],
+  17:[{t:'Narozeniny — Tonička',type:'naro'}],
+  18:[{t:'Kroužek keramiky · 15:00',type:'rozvrh'}],
+  20:[{t:'Tatínkovský den',type:'akce'}],
+  24:[{t:'Výprava do lesa',type:'akce'},{t:'Narozeniny — Kuba',type:'naro'}],
+  27:[{t:'Společné focení tříd',type:'akce'}],
+  30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
+};
+const TYPELAB={akce:'akce',naro:'narozeniny',rozvrh:'rozvrh',org:'organizace'};
 const SECTIONS=[['prehled','Přehled','◆'],['dochazka','Docházka','✓'],['profil','Profil dítěte','☺'],['platby','Platby','₵'],
   ['kalendar','Kalendář','▦'],['plan','Tématický plán','✎'],['fotky','Fotky','▢'],['kontakty','Kontakty','✆']];
 const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 const PERCHILD=['prehled','dochazka','profil','platby','fotky'];
 const DOW=['Po','Út','St','Čt','Pá','So','Ne'], TODAY=3;
+const MONTHS=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+const daysInMonth=(y,m)=>new Date(y,m+1,0).getDate();
+const firstOffset=(y,m)=>(new Date(y,m,1).getDay()+6)%7;
+const wdLocal=(y,m,d)=>(new Date(y,m,d).getDay()+6)%7;
 const wd=d=>(d-1)%7, isWE=d=>wd(d)>=5;
-let ci=0, section='prehled', view='tyden', sel=TODAY, bulk=false, selSet=new Set(), overlay=null, drawerOpen=false;
+let ci=0, section='prehled', view='tyden', sel=-1, bulk=false, selSet=new Set(), overlay=null, drawerOpen=false, dashDay=TODAY, kalSel=TODAY;
+let kalY=2026, kalM=5;
+let dashPickerOpen=false;
+const editable=d=>d>TODAY;
+const dayLabel=d=>d===TODAY?'Dnes · St 3. 6.':DOW[wd(d)]+' '+d+'. 6.';
 
 const code=(c,d)=>c.att[d]||c.base;
 const chip=cd=>`<span class="chip" style="background:${CODES[cd][2]};color:${CODES[cd][1]}">${CODES[cd][0]}</span>`;
@@ -191,18 +276,24 @@ function avatar(c,size){
 }
 
 function renderDashboard(){
-  const c=cur(), td=code(c,TODAY), due=c.faktury.find(f=>!f.paid);
-  let h=`<div class="hero"><div class="hl">Docházka dnes · ${c.n}</div><div class="hrow"><span class="hchip">${CODES[td][0]}</span><button class="ed" onclick="goEdit()">Upravit</button></div></div>`;
+  const c=cur(), td=code(c,dashDay), due=c.faktury.find(f=>!f.paid), ev=EVENTS[dashDay], menu=MENUS[wd(dashDay)];
+  let h=`<div class="daybar"><button onclick="stepDay(-1)">‹</button><span class="daypick" onclick="toggleDashPicker()">${dayLabel(dashDay)} ▾</span><button onclick="stepDay(1)">›</button></div>`;
+  if(dashPickerOpen){h+=`<div class="daypicker"><div class="dpcal">`;['P','Ú','S','Č','P','S','N'].forEach(x=>h+=`<div class="dph">${x}</div>`);for(let d=1;d<=30;d++){if(isWE(d)){h+=`<div class="dpcell we">${d}</div>`;continue;}h+=`<div class="dpcell${d===TODAY?' today':''}${d===dashDay?' sel':''}" onclick="pickDashDay(${d})">${d}</div>`;}h+=`</div></div>`;}
+  h+=`<div class="hero"><div class="hl">Docházka · ${c.n}</div><div class="hrow"><span class="hchip">${CODES[td][0]}</span>`;
+  h+= editable(dashDay)?`<button class="ed" onclick="goEditDay(${dashDay})">Upravit</button>`:`<span class="edlock">nelze měnit</span>`;
+  h+=`</div></div>`;
   h+=`<button class="profillink" onclick="go('profil')">Profil dítěte →</button>`;
-  h+=`<div class="tile"><div class="tlab">Náhrady a platby</div><div class="np"><span>Zbývající náhrady</span><b>${c.nahrady}</b></div>`;
-  if(due)h+=`<div class="np pay"><span>K úhradě · ${due.obdobi}</span><b>${kc(due.cena-due.sleva)} Kč</b></div>`;
-  h+=`</div>`;
-  h+=`<div class="tile"><div class="tlab">Dnes</div><div class="ev"><div class="evt">${EVENT.title}</div><div class="evd">Sraz: <b>${EVENT.place}</b> · ${EVENT.time}</div><div class="evd">${EVENT.note}</div><a class="maplink" href="${EVENT.map}" target="_blank" rel="noopener">Otevřít mapu</a><div class="gps">${EVENT.gps}</div></div>`;
-  h+=`<div class="glab">Průvodci dnes</div><div class="gchips">`+GUIDES_TODAY.map(i=>`<button class="gchip" onclick="openGuide(${i})">${avatar(guides[i],26)}<span>${guides[i].abbr}</span>${guides[i].uspava?'<span class="moon">☾</span>':''}</button>`).join('')+`</div>`;
+  if(due)h+=`<div class="tile pay2"><div class="tlab">K úhradě</div><div class="np" style="color:var(--ochre)"><span>${due.obdobi}</span><b>${kc(due.cena-due.sleva)} Kč</b></div></div>`;
+  h+=`<div class="tile"><div class="tlab">Kde se sejít</div>`;
+  if(ev){h+=`<div class="ev"><div class="evt">${ev.title}</div><div class="evd">Sraz: <b>${ev.place}</b> · ${ev.time}</div><div class="evd">${ev.note}</div>`;
+    if(ev.map)h+=`<a class="maplink" href="${ev.map}" target="_blank" rel="noopener">Otevřít mapu</a>`;
+    if(ev.gps)h+=`<div class="gps">${ev.gps}</div>`;h+=`</div>`;
+  }else{h+=`<div class="ev"><div class="evd" style="font-size:13.5px">Začínáme ve školce.</div></div>`;}
+  h+=`<div class="glab">Průvodci</div><div class="gchips">`+GUIDES_TODAY.map(i=>`<button class="gchip" onclick="openGuide(${i})">${avatar(guides[i],26)}<span>${guides[i].abbr}</span>${guides[i].uspava?'<span class="moon">☾</span>':''}</button>`).join('')+`</div>`;
   const u=GUIDES_TODAY.map(i=>guides[i]).find(g=>g.uspava);
-  if(u)h+=`<div class="uline">☾ Dnes uspává: <b>${u.n}</b></div>`;
+  if(u)h+=`<div class="uline">☾ Uspává: <b>${u.n}</b></div>`;
   h+=`</div>`;
-  h+=`<div class="tile"><div class="tlab">Jídelníček · ${MENU.date}</div>`+MENU.items.map(it=>`<div class="mrow"><span class="mk2">${it[0]}</span><span class="mv">${it[1]}</span>${it[2]?`<span class="alerg">${it[2]}</span>`:''}</div>`).join('')+`</div>`;
+  h+=`<div class="tile"><div class="tlab">Jídelníček · ${DOW[wd(dashDay)]} ${dashDay}. 6.</div>`+menu.map(it=>`<div class="mrow"><span class="mk2">${it[0]}</span><span class="mv">${it[1]}</span>${it[2]?`<span class="alerg">${it[2]}</span>`:''}</div>`).join('')+`</div>`;
   h+=`<div class="tile"><div class="tlab">Nadcházející akce</div>`+akce.map((a,i)=>`<button class="akce" onclick="openAkce(${i})"><span>${a.title}</span><span class="when">${a.date} ›</span></button>`).join('')+`</div>`;
   return h;
 }
@@ -225,14 +316,28 @@ function renderProfil(){
 }
 function renderPlatby(){
   const c=cur(), f=c.fond, zb=f.rocni-f.cerpano;
-  let h=`<div class="tile"><div class="tlab">Náhrady</div><div class="np"><span>Zbývá k vyčerpání</span><b>${c.nahrady}</b></div></div>`;
-  h+=`<div class="tile"><div class="tlab">Kulturní fond</div><div class="np"><span>Roční příspěvek</span><b>${kc(f.rocni)} Kč</b></div><div class="np"><span>Vyčerpáno</span><b>${kc(f.cerpano)} Kč</b></div><div class="np pay" style="color:var(--forest);border-color:var(--line)"><span>Zbývá</span><b style="color:var(--forest)">${kc(zb)} Kč</b></div></div>`;
+  let h=`<div class="tile"><div class="tlab">Kulturní fond</div><div class="np"><span>Roční příspěvek</span><b>${kc(f.rocni)} Kč</b></div><div class="np"><span>Vyčerpáno</span><b>${kc(f.cerpano)} Kč</b></div><div class="np pay" style="color:var(--forest);border-color:var(--line)"><span>Zbývá</span><b style="color:var(--forest)">${kc(zb)} Kč</b></div></div>`;
   h+=`<div class="tile"><div class="tlab">Faktury</div>`+c.faktury.map(x=>`<div class="frow"><div class="fL"><div class="fo">Školné · ${x.obdobi}</div><div class="fv">Vystaveno ${x.vystaveno}</div></div><div class="fa">${kc(x.cena-x.sleva)} Kč</div><span class="ubadge ${x.paid?'ano':'ne'}">${x.paid?'Uhrazeno':'Neuhrazeno'}</span><span class="pdf">PDF</span></div>`).join('')+`</div>`;
   return h;
 }
 function renderKalendar(){
-  return `<div class="tile"><div class="tlab">Červen 2026</div>`+KAL.map(k=>`<div class="ag"><span class="agd">${k[0]}</span><span class="agt">${k[1]}</span><span class="agtag ${k[2]==='naro'?'naro':k[2]==='org'?'org':''}">${k[2]==='naro'?'narozeniny':k[2]==='org'?'organizace':'akce'}</span></div>`).join('')+`</div>
-  <div class="note2">V kalendáři budou akce z organizace školního roku, rozvrh a narozeniny dětí.</div>`;
+  const dim=daysInMonth(kalY,kalM), off=firstOffset(kalY,kalM), isJune=(kalY===2026&&kalM===5);
+  if(kalSel>dim)kalSel=1;
+  let h=`<div class="gcalwrap">`;
+  h+=`<div class="gcalnav"><div class="gstep"><button onclick="kalStep(-1,0)">‹</button><span class="gmo">${MONTHS[kalM]}</span><button onclick="kalStep(1,0)">›</button></div><div class="gstep"><button onclick="kalStep(0,-1)">‹</button><span class="gyr">${kalY}</span><button onclick="kalStep(0,1)">›</button></div></div>`;
+  h+=`<div class="gcal">`;
+  ['P','Ú','S','Č','P','S','N'].forEach(x=>h+=`<div class="gh">${x}</div>`);
+  for(let i=0;i<off;i++)h+=`<div class="gcell gempty"></div>`;
+  for(let d=1;d<=dim;d++){const evs=isJune?(EVMAP[d]||[]):[];
+    const bars=evs.slice(0,3).map(e=>`<span class="gbar ${e.type}"></span>`).join('');
+    const we=wdLocal(kalY,kalM,d)>=5, today=isJune&&d===3;
+    h+=`<div class="gcell${today?' gtoday':''}${d===kalSel?' gsel':''}${we?' gwe':''}" onclick="kalPick(${d})"><span class="gn">${d}</span><span class="gbars">${bars}</span></div>`;}
+  h+=`</div>`;
+  const sevs=isJune?(EVMAP[kalSel]||[]):[];
+  h+=`<div class="gday">${DOW[wdLocal(kalY,kalM,kalSel)]} ${kalSel}. ${MONTHS[kalM]}</div>`;
+  h+= sevs.length? sevs.map(e=>`<div class="gev"><span class="gvbar ${e.type}"></span><span>${e.t}</span><span class="gevt">${TYPELAB[e.type]}</span></div>`).join('') : `<div class="gnone">Žádná událost.</div>`;
+  h+=`</div><div class="note2">Sdílený Google Kalendář školky — akce, rozvrh, narozeniny a organizace školního roku. (Simulace; v ostré verzi napojený kalendář školky.)</div>`;
+  return h;
 }
 function renderPlan(){
   return `<div class="tile"><div class="tlab">Téma června</div><div class="tval" style="font-family:var(--serif);font-size:17px;color:var(--forest-dk);margin-bottom:6px">U vody a na louce</div>
@@ -265,6 +370,7 @@ function renderAkceDetail(i){const a=akce[i];
 
 /* docházka */
 function editor(d){const c=cur(),cd=code(c,d);
+  if(!editable(d)){return `<div class="lockwrap"><span class="chip" style="background:${CODES[cd][2]};color:${CODES[cd][1]}">${CODES[cd][0]}</span><div class="lockmsg">🔒 Změnu lze udělat jen do 20:00 předchozího dne — tento den už nelze upravit.</div></div>`;}
   let h='<div class="choices">'+ORDER.map(k=>{const abs=(k==='OM'||k==='NE');return `<button class="${cd===k?'on':''}${abs?' abs':''}" onclick="setCode(${d},'${k}')">${CODES[k][0]}</button>`;}).join('')+'</div>';
   if(cd==='OM'||cd==='NE'){h+=`<div class="notelab">Poznámka k absenci — nepovinné</div><textarea class="note" placeholder="např. nemoc, rodinný důvod…" oninput="setNote(${d},this.value)">${c.notes[d]||''}</textarea>`;}
   return h;}
@@ -276,18 +382,19 @@ function bulkControls(){
 function renderDen(){return `<div class="vhead">Dnes</div><div class="daycard"><div class="dt"><span class="wd">Středa 3. června</span><span class="small">${cur().n}</span></div><div class="editbox">${editor(TODAY)}<div class="deadline">Po 20:00 lze u dnešního dne zadat už jen neomluveno.</div></div></div>`;}
 function renderTyden(){let h='<div class="vhead">Tento týden</div>'+bulkControls();
   for(let d=1;d<=5;d++){const cd=code(cur(),d);const open=!bulk&&sel===d,bs=bulk&&selSet.has(d);
-    h+=`<div class="wkrow${d===TODAY?' today':''}${open?' open':''}${bs?' bsel':''}"><div class="wkmain" onclick="pick(${d})">`+(bulk?`<span class="bchk ${selSet.has(d)?'on':''}"></span>`:'')+`<span class="d">${DOW[wd(d)]} <span>${d}. 6.</span></span><span class="cur">${chip(cd)}</span></div><div class="editbox">${open?editor(d):''}</div></div>`;}
+    h+=`<div class="wkrow${d===TODAY?' today':''}${!editable(d)?' locked':''}${open?' open':''}${bs?' bsel':''}"><div class="wkmain" onclick="pick(${d})">`+(bulk?`<span class="bchk ${selSet.has(d)?'on':''}"></span>`:'')+`<span class="d">${DOW[wd(d)]} <span>${d}. 6.</span></span><span class="cur">${!editable(d)?'<span class="lockflag">🔒 uzavřeno</span>':''}${chip(cd)}</span></div><div class="editbox">${open?editor(d):''}</div></div>`;}
   return h;}
 function renderMesic(){let h='<div class="vhead">Červen</div>'+bulkControls()+'<div class="cal">';
   DOW.forEach(x=>h+=`<div class="h">${x}</div>`);
   for(let d=1;d<=30;d++){if(isWE(d)){h+=`<div class="cell we"><span class="dnum">${d}</span></div>`;continue;}const cd=code(cur(),d),s=bulk?selSet.has(d):sel===d;
-    h+=`<div class="cell${d===TODAY?' today':''}${s?' sel':''}" onclick="pick(${d})"><span class="dnum">${d}</span><span class="mk" style="color:${CODES[cd][1]}">${mark(cd)}</span></div>`;}
+    h+=`<div class="cell${d===TODAY?' today':''}${!editable(d)?' lock':''}${s?' sel':''}" onclick="pick(${d})"><span class="dnum">${d}</span><span class="mk" style="color:${CODES[cd][1]}">${mark(cd)}</span></div>`;}
   h+='</div>';
   if(!bulk&&sel>0&&!isWE(sel))h+=`<div class="daycard" style="margin-top:12px"><div class="dt"><span class="wd">${DOW[wd(sel)]} ${sel}. června</span></div><div class="editbox">${editor(sel)}</div></div>`;
   return h;}
 const HINTS={den:'Vyberte docházku na dnešek. Změny na další dny v Týdnu nebo Měsíci.',tyden:'Klepněte na den a vyberte docházku. Pro více dní naráz „Nastavit více dní“.',mesic:'Klepněte na den a vyberte docházku. Pro více dní „Nastavit více dní“. Víkendy školka nemá.'};
 function renderDochazka(){
-  let h='<div class="switch">'+[['den','Den'],['tyden','Týden'],['mesic','Měsíc']].map(v=>`<button class="${view===v[0]?'on':''}" onclick="setView('${v[0]}')">${v[1]}</button>`).join('')+'</div>';
+  let h=`<div class="tile" style="margin-bottom:12px"><div class="tlab">Náhrady</div><div class="np"><span>Zbývá k vyčerpání</span><b>${cur().nahrady}</b></div><div class="np" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-size:12.5px;color:var(--muted)"><span>Lze vyčerpat i na příměstský tábor</span><b style="color:var(--forest)">ano</b></div></div>`;
+  h+='<div class="switch">'+[['den','Den'],['tyden','Týden'],['mesic','Měsíc']].map(v=>`<button class="${view===v[0]?'on':''}" onclick="setView('${v[0]}')">${v[1]}</button>`).join('')+'</div>';
   h+=view==='den'?renderDen():view==='tyden'?renderTyden():renderMesic();
   h+=`<div class="hint">${HINTS[view]}</div>`;
   return h;
@@ -315,14 +422,19 @@ function render(){
 window.go=s=>{section=s;overlay=null;drawerOpen=false;if(!PERCHILD.includes(s)){} render();};
 window.openDrawer=()=>{drawerOpen=true;render();};
 window.closeDrawer=()=>{drawerOpen=false;render();};
-window.goEdit=()=>{section='dochazka';view='den';sel=TODAY;overlay=null;render();};
+window.goEditDay=d=>{section='dochazka';if(d<=5){view='tyden';}else{view='mesic';}sel=d;overlay=null;drawerOpen=false;render();};
+window.stepDay=dir=>{let d=dashDay+dir;while(d>=1&&d<=30&&isWE(d))d+=dir;if(d>=1&&d<=30)dashDay=d;render();};
+window.kalPick=d=>{kalSel=d;render();};
+window.kalStep=(dm,dy)=>{kalM+=dm;if(kalM>11){kalM=0;kalY++;}if(kalM<0){kalM=11;kalY--;}kalY+=dy;render();};
+window.toggleDashPicker=()=>{dashPickerOpen=!dashPickerOpen;render();};
+window.pickDashDay=d=>{dashDay=d;dashPickerOpen=false;render();};
 window.openGuide=i=>{overlay={type:'guide',idx:i};render();};
 window.openAkce=i=>{overlay={type:'akce',idx:i};render();};
 window.closeOverlay=()=>{overlay=null;render();};
 window.setView=v=>{view=v;sel=(v==='den')?TODAY:sel;bulk=false;selSet.clear();render();};
-window.pick=d=>{if(bulk){selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}sel=(view==='tyden'&&sel===d)?-1:d;render();};
+window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}sel=(sel===d)?-1:d;render();};
 window.toggleBulk=()=>{bulk=!bulk;selSet.clear();sel=-1;render();};
-window.selectAll=()=>{const days=view==='tyden'?[1,2,3,4,5]:[...Array(30)].map((_,i)=>i+1).filter(d=>!isWE(d));days.forEach(d=>selSet.add(d));render();};
+window.selectAll=()=>{const days=view==='tyden'?[1,2,3,4,5]:[...Array(30)].map((_,i)=>i+1);days.filter(d=>!isWE(d)&&editable(d)).forEach(d=>selSet.add(d));render();};
 window.clearSel=()=>{selSet.clear();render();};
 window.applyBulk=k=>{selSet.forEach(d=>{cur().att[d]=k;});selSet.clear();render();};
 window.setCode=(d,k)=>{cur().att[d]=k;render();};
